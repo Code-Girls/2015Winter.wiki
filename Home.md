@@ -15,6 +15,6 @@
 * 如何在网上找到新鲜酷炫的技术和内容，并加到自己的网站里
 
 # 我们准备学习什么酷炫编程语言？
-(Ruby + Rails) + (JavaScript + HTML5 + CSS) = 网站
+(**Ruby** + Rails) + (**JavaScript** + HTML5 + CSS) = 网站 (粗体的是重点)
 
 （TODO: 每个部分简单介绍下）
