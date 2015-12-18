@@ -6,6 +6,6 @@
 
 外部资源
 
-[RubyGems淘宝镜像](https://ruby.taobao.org/)
+[Ruby淘宝镜像](https://ruby.taobao.org/)
 
 [Ruby-China Wiki](https://ruby-china.org/wiki)
