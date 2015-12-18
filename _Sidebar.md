@@ -9,3 +9,7 @@
 [Ruby淘宝镜像](https://ruby.taobao.org/)
 
 [Ruby-China Wiki](https://ruby-china.org/wiki)
+
+[GitHub桌面版](https://desktop.github.com/)
+
+[Atom代码编辑器](https://atom.io/)
