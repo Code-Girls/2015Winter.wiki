@@ -8,7 +8,7 @@
 # 起步教程里面包含了什么？
 起步教程包括
 * [如何把码妞儿们的电脑武装起来，变成编程利器](https://github.com/Code-Girls/2015Winter/wiki/%E5%B7%A5%E6%AC%B2%E5%96%84%E5%85%B6%E4%BA%8B%EF%BC%8C%E5%BF%85%E5%85%88%E5%88%A9%E5%85%B6%E5%99%A8)
-* 如何把起步网站下载下来，并运行
+* [如何把起步网站下载下来，并运行](https://github.com/Code-Girls/2015Winter/wiki/%E4%B8%8B%E8%BD%BD%E8%B5%B7%E5%8A%A8%E7%BD%91%E7%AB%99%E5%B9%B6%E8%BF%90%E8%A1%8C)
 * 介绍网站后端的基础
 * 介绍网站前端的基础
 * 如何把网站前端后端连起来，组成一个网站
