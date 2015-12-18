@@ -1,1 +1,1 @@
-Welcome to the 2015Winter wiki!
+欢迎来到码妞2015冬季起步教程！
