@@ -1,9 +1,9 @@
-## 用Chrome看下球子写的HTML
+## 先看下球子写的HTML Views
 
-## 把文字框修改一下
+## 加上Bootstrap
 
-## 理解盒子模型 (jsfiddle?)
+## 加上头尾，润色网站
 
-## 
+## 利用Bootstrap进行排版
 
-## 
+## 手动用CSS微调
