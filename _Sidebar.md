@@ -6,6 +6,8 @@
 
 外部资源
 
+[w3cschool网站前端中文教程](http://www.w3school.com.cn/)
+
 [Ruby淘宝镜像](https://ruby.taobao.org/)
 
 [Ruby-China Wiki](https://ruby-china.org/wiki)
