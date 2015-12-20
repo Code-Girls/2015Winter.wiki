@@ -7,10 +7,21 @@
 * 网站前端极速教程
 
     * [HTML和CSS](https://github.com/Code-Girls/2015Winter/wiki/%E7%BD%91%E7%AB%99%E5%89%8D%E7%AB%AF%E5%9F%BA%E7%A1%80%E2%80%94%E2%80%94HTML%E5%92%8CCSS)
+    * [JavaScript](https://github.com/Code-Girls/2015Winter/wiki/%E7%BD%91%E7%AB%99%E5%89%8D%E7%AB%AF%E5%9F%BA%E7%A1%80%E2%80%94%E2%80%94JavaScript)
 
 外部资源
 
-[w3cschool网站前端中文教程](http://www.w3school.com.cn/)
+[w3school网站前端中文教程](http://www.w3school.com.cn/)
+
+[w3school英文站](http://www.w3schools.com/)
+
+[Twitter Bootstrap v3中文文档](http://v3.bootcss.com/)
+
+[Twitter Bootstrap英文文档](http://getbootstrap.com/)
+
+[jQuery中文文档](http://www.jquery123.com/)
+
+[jQuery英文文档](http://jquery.com/)
 
 [Ruby淘宝镜像](https://ruby.taobao.org/)
 
