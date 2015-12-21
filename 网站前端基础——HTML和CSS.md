@@ -119,8 +119,139 @@ Anyway, 让我们开始网站前端的基础吧！
 </div>
 ```
 
-container-fluid是Bootstrap的[栅格系统(Grid System)](http://v3.bootcss.com/css/#grid)的起始容器(container)。在这个容器里面，我们需要对每一行`row`进行定义，也就是把每一行用`<div class="row"></div>`包着。在每行`row`里面我们一共有12列`col`可以分配，根据我们每行需要的列数，和每列的宽度，我们可以用不同的标签进行定义。在我们的例子里面，我把写影评的部分放到一列，把显示影评的部分放到了另外一列。因为我需要两列相等宽度的，所以两列我都用`<div class="col-md-6"></div>`来包裹。下面我给出一个图，大家可以看一下这个`col-md-x` class的用法和表示的宽度。（注：这12列的设计的确是很高明，因为12能够被1，2，3，4，6整除，根据选的数字，12列可以给你很多很多不一样的排版）
+container-fluid是Bootstrap的[栅格系统(Grid System)](http://v3.bootcss.com/css/#grid)的起始容器(container)。在这个容器里面，我们需要对每一行`row`进行定义，也就是把每一行用`<div class="row"></div>`包着。在每行`row`里面我们一共有12列`col`可以分配，根据我们每行需要的列数，和每列的宽度，我们可以用不同的标签进行定义。在我们的例子里面，我把网页标题单独分到一行，并且用`<div class="col-md-12"></div>`包着，让标题占用正行。剩下的我把写影评的部分放到一列，把显示影评的部分放到了另外一列。因为我需要两列相等宽度的，所以两列我都用`<div class="col-md-6"></div>`来包裹。下面我给出一个图，大家可以看一下这个`col-md-x` class的用法和表示的宽度。（注：这12列的设计的确是很高明，因为12能够被1，2，3，4，6整除，根据选的数字，12列可以给你很多很多不一样的排版）
 
 ![Bootstrap Grid System](http://bootstrapbay.com/blog/wp-content/uploads/2014/09/bootstrap-grid-system.jpg)
 
+现在我们来看写中间写影评的这个部分，比较一下修改前后的变化。
+
+```ruby
+# 修改前：
+
+<%= form_for(@new_post) do |f| %>
+  <div class="field">
+    <%= f.label :movie_id %><br>
+    <%= f.text_area :filmid %>
+  </div>
+  <div class="field">
+    <%= f.label :new_post_title %><br>
+    <%= f.text_area :title %>
+  </div>
+  <div class="field">
+    <%= f.label :new_post_comment %><br>
+    <%= f.text_area :comment %>
+  </div>
+  <div class="field">
+    <%= f.label :new_post_rating %><br>
+    <%= f.text_area :rating %>
+  </div>
+  <div class="actions">
+    <%= f.submit "Create" %>
+  </div>
+<% end %>
+
+# 修改后：
+
+<%= form_for(@new_post) do |f| %>
+  <div class="input-group">
+    <%= f.label "电影名" %><br>
+    <%= f.text_field :filmid, class: "form-control" %>
+  </div>
+  <div class="input-group">
+    <%= f.label "影评标题" %><br>
+    <%= f.text_field :title, class: "form-control" %>
+  </div>
+  <div class="input-group">
+    <%= f.label "电影评分" %><br>
+    <%= f.number_field :rating, class: "form-control", step: "0.5" %>
+  </div>
+  <div class="input-group">
+    <%= f.label "影评正文" %><br>
+    <%= f.text_area :comment, class: "form-control" %>
+  </div>
+  <div class="input-group submit-button">
+    <%= f.submit "提交影评", class: "form-control" %>
+  </div>
+<% end %>
+```
+
+首先第一个是把那些`<div>`里面的class从`field`改成了`input-group`。这个`input-group`标志是[Bootstrap自带的](http://v3.bootcss.com/components/#input-groups)为这些文字框排版用的标志。
+
+之后我把`f.label`里面的英文标签换成了中文，这里涉及了一些Ruby相关的语法，我在这边就暂时不详细介绍了，我们的导师会统一给大家解释。比较有趣的修改是我把部分`f.text_area`改成了`f.text_field`，把评分的输入框改成了`f.number_field`，还有加了`class: "form-control"`。这虽然也是Rails的语法，大家在这里只需要知道这几句是最后会被Rails转换成对应的HTML，我在这里的HTML加了个`form-control` class，一个Bootstrap帮助排版文字框的标志。
+
+至于看影评的部分，我们也来看一下：
+
+```ruby
+# 修改前：
+
+<ul class="comments">
+  <% @all_post.each do |p| %>
+  <ul><h2><%= p.title %></h2></ul>
+  <ul><%= p.comment %></ul>
+  <ul><%= p.rating %></ul>
+  <% end %>
+</ul>
+
+# 修改后：
+
+<ul class="comments">
+  <% @all_post.each do |p| %>
+    <li class="comment">
+      <h2><%= p.title %></h2>
+      <p><%= p.comment %></p>
+      <p><%= p.rating %></p>
+    </li>
+  <% end %>
+</ul>
+```
+
+这里修改的地方不多，只把一部分HTML的标记改成了更加贴切的标记。这里我用到了[Semantic HTML](http://crazyalu-blog.logdown.com/posts/206545-about-semantic-html)的知识。基本上出现这个概念的原因是，所有文字都可以用`<div>`来包裹然后进行修饰排版，但是各位程序猿读代码的时候会比较吃力，因为他们仅凭代码是不知道这些标签具体修饰的是页面里具体什么部分。这部分的知识我会在我博客里的[HTML基础](http://www.divby0.io/development/2015/12/21/html-basics.html)会稍作详细说明。
+
+经过这些修改之后，我们的网站真的被整齐地分成了两列，然后文字框也相对美化了：
+
+[[images/after_bootstrap.png]]
+
 ## 手动用CSS微调
+
+大家注意到楼上的截图了吗？感觉这个按钮怎么离大文字框这么近？！而且右边影评的标题出了一个小点到底是什么回事？
+
+这个时候，我们就可以用CSS来对这些小的细节进行微调。
+
+要使用CSS也非常简单，我们首先在目录里找到对应这个posts view的stylesheet，应该[藏在app/assets/stylesheets/posts.scss](https://github.com/Code-Girls/2015Winter/blob/v0.2/app/assets/stylesheets/posts.scss)
+
+我们在这个文件里面添加了一下代码：
+
+```css
+.submit-button {
+  margin-top: 10px;
+}
+
+.comments {
+  list-style-type: none;
+}
+```
+
+这里我们先回去刚才修改的HTML那里看一下。注意在那个提交影评那个地方：
+
+```ruby
+<div class="input-group submit-button">
+  <%= f.submit "提交影评", class: "form-control" %>
+</div>
+```
+
+我们给这个包着的`<div>`加了个新的自定义class叫做`submit-button`，然后在CSS里面对应地，也有：
+
+```css
+/* 各位不要忘了这里前面第一个小点哦！没有这个小点这个CSS不会产生任何作用唷 */
+.submit-button {
+  margin-top: 10px;
+}
+```
+
+这里我们通过CSS给`submit-button`这个`<div>`加上了10个像素的上边距（margin）。浏览器在收到这个HTML和CSS之后会对这个页面进行分析，把这个10个像素的上边距分配给了所有带有`class="submit-button"`的HTML元素。这一段我也打算会在我的博客里面加上一些注释，并且配上自学材料，有时间的同学可以先看，到时候我们的导师会进一步给你们进行解释。
+
+相同的道理，我们把`.comments`进行了修饰，通过把`list-style-type`设成`none`来把那个可恶的小点去掉。
+
+现在我们再刷新一下网站，发现刚才看到的小毛病都消失啦！嘿嘿！
+
+[[images/after_css.png]]
