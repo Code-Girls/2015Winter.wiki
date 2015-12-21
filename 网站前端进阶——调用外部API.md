@@ -74,9 +74,15 @@ $(".search-button").click(function(event) {
 });
 ```
 
+现在输入电影名之后点搜索，发现提示语已经被加入了。（顺便被鄙视了我写的酷炫网站名。。）
+
 [[images/search_prompt.png]]
 
 ## 从外部调用电影信息API
+
+现在基本搜索按钮已经连接起来了，但是还没有实际的电影内容，怎么办呢？现在我们就要利用一下其他网站的信息来充实我们的影评网！本来我想整合一下[豆瓣的开发者API](http://developers.douban.com/wiki/?title=api_v2)来整合的，但是最近他们关闭了个人账号申请。所以我选了用国外我们亚马逊旗下的IMDB信息来做这个电影信息的整合。搜索了一圈发现咱们公司也没有开放接口。。但是有好心人制作了一个[专门读取IMDB信息的API](http://www.omdbapi.com/)，所以这个教程会介绍如何整合一个API来达到我们想要的效果。
+
+嗯，说了API这个词儿N遍了，到底是个什么鬼？！API全称[Application Program Interface](https://en.wikipedia.org/wiki/Application_programming_interface)，翻译过来就叫[应用程序接口](https://zh.wikipedia.org/wiki/%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E6%8E%A5%E5%8F%A3)。简单地说，就是外部网站给其他开发者提供了一系列的方法让他们写的程序可以相互衔接起来，以便调用网站里面的数据。API分为免费和收费两种，免费的API限制较多，一般不是限制给出的信息（可能免费的API只给你一小部分信息），就是限制速度（因为API的服务器维护也需要费用，既然能够免费给用户使用，理智的API提供者都会给予一个获取信息的频率的限制，以防他们的服务器超负荷而瘫痪）。
 
 ## 用JavaScript实时搜索电影信息
 
