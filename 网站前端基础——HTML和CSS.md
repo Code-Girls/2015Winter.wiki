@@ -21,9 +21,68 @@ Anyway, 让我们开始网站前端的基础吧！
 </div>
 ```
 
-这一个部分是纯粹的HTML。我们再来详细看下这里几行到底是什么意思。
+这一个部分是纯粹的HTML。我写了一篇[博客文章，用更直观的例子来介绍HTML](http://www.divby0.io/development/2015/12/21/html-basics.html)，大家可以先去读一读（本来想放在这的，谁知那些直观的预览插件在这个wiki里面显示不了）。
 
-### HTML基础
+至于剩下的部分，则是夹杂了Rails的标记和HTML标记：
+
+```ruby
+<div class="main">
+  <div class="container">
+
+  <%= form_for(@new_post) do |f| %>
+    <div class="field">
+      <%= f.label :movie_id %><br> 
+      <%= f.text_area :filmid %>
+    </div>
+    <div class="field">
+      <%= f.label :new_post_title %><br>
+      <%= f.text_area :title %>
+    </div>
+    <div class="field">
+      <%= f.label :new_post_comment %><br>
+      <%= f.text_area :comment %>
+    </div>
+    <div class="field">
+      <%= f.label :new_post_rating %><br>
+      <%= f.text_area :rating %>
+    </div>
+    <div class="actions">
+      <%= f.submit "Create" %>
+    </div>
+  <% end %>
+
+<ul class="comments">
+  <% @all_post.each do |p| %>
+  <ul><h2><%= p.title %></h2></ul>
+  <ul><%= p.comment %></ul>
+  <ul><%= p.rating %></ul>
+  <% end %>
+</ul>
+
+  </div>
+</div>
+```
+
+其中这里被`<%`和`%>`包裹着的，你的确没有看错，是Ruby的语法。这些夹杂在HTML里面的Ruby在写我们这些动态网站中起到了重要的作用。像这一段：
+
+```ruby
+  <% @all_post.each do |p| %>
+  <ul><h2><%= p.title %></h2></ul>
+  <ul><%= p.comment %></ul>
+  <ul><%= p.rating %></ul>
+  <% end %>
+```
+
+这一段代码的第一句`@all_post.each do |p|`是Ruby的循环语句的开始。记得我们之间在controller里面定义了@all_post是我们数据库里面所有影评的记录。这段代码就会把所有影评都过一遍，并且把影评的信息逐条输出，并且把HTML标记根据上面的标记逐行输出。加入我们的数据库当前有两条记录，那么上面的代码便会生成如下的HTML：
+
+```html
+  <ul><h2>film blog 2 title</h2></ul>
+  <ul>film blog 2 comment</ul>
+  <ul>7.5</ul>
+  <ul><h2>film blog 1 title</h2></ul>
+  <ul>film blog 1 comment</ul>
+  <ul>8.5</ul>
+```
 
 ## 加上Bootstrap
 
