@@ -88,6 +88,17 @@ Anyway, 让我们开始网站前端的基础吧！
 
 ## 加上Bootstrap
 
+接下来我们可以把这个网站做的漂亮一些。在此之前，我们需要加上一个很好用的由Twitter程序猿开发的前端界面框架，叫做Bootstrap。加这个框架的方法有很多，以下介绍一个最简单的。我们首先[打开app/views/layouts/application.html.erb](https://github.com/Code-Girls/2015Winter/blob/v0.1/app/views/layouts/application.html.erb)，这个是我们整个网站的母模板，母模板定义了网站的头和尾，比如说标题，导航栏，脚注等等，这样的话网站定义的所有controller都共享同一个网站头尾。
+
+我们在`<head>`标记里面的底部加上如下的两行HTML代码：
+
+```html
+<link href="//cdn.bootcss.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet">
+<script src="//cdn.bootcss.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+```
+
+这两行代码是从外部CDN网站载入Bootstraps的文件。CDN全称Content Delivery Network，是一种为其他网站（可以是同一个机构，或者是不同机构）递送图片或者网页脚本的服务器网络。这里我们用了国内的一个递送各种前端开源代码的CDN来载入Bootstrap。用CDN的好处是设置简单而且减轻自己网站服务器的负担。坏处就是当CDN由于某种原因无法连接的时候，你的网站会受到影响。
+
 ## 加上头尾，润色网站
 
 ## 利用Bootstrap进行排版
