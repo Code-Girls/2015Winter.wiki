@@ -2,7 +2,7 @@
 
 * [工欲善其事，必先利其器](https://github.com/Code-Girls/2015Winter/wiki/%E5%B7%A5%E6%AC%B2%E5%96%84%E5%85%B6%E4%BA%8B%EF%BC%8C%E5%BF%85%E5%85%88%E5%88%A9%E5%85%B6%E5%99%A8)
 
-* [下载起动网站并运行]()
+* 下载起动网站并运行
 
 * [网站后端极速教程](https://github.com/Code-Girls/2015Winter/wiki/%E7%BD%91%E7%AB%99%E5%90%8E%E7%AB%AF%E6%9E%81%E9%80%9F%E6%95%99%E7%A8%8B)
 
