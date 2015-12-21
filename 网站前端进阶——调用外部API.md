@@ -14,7 +14,7 @@
 </ul>
 ```
 
-然后回到app/views/posts/index.html.erb，在最下面加上一个新的分页`search-container`。这里用到了[Bootstrap里面带按钮的文字框样例](http://v3.bootcss.com/components/#input-groups-buttons)
+然后回到app/views/posts/index.html.erb，在最下面加上一个新的分页`search-container`。这里用到了[Bootstrap里面带按钮的文字框样例](http://v3.bootcss.com/components/#input-groups-buttons)。
 
 值得注意的是我们下面还加了两个`row` class，一个是用来加入搜索提示语的(`search-results-prompt`)，一个是用来显示搜索电影结果信息的(`search-results-container`)。
 
@@ -73,6 +73,8 @@ $(".search-button").click(function(event) {
   $(".search-results-prompt").text("你要搜的电影是：" + movieName);
 });
 ```
+
+[[images/search_prompt.png]]
 
 ## 从外部调用电影信息API
 
