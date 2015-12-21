@@ -7,9 +7,25 @@ Anyway, 让我们开始网站前端的基础吧！
 （分割线）
 ***
 
-## 先看下球子写的HTML Views
+## 先看下球子写的View
 
-我们首先来看看[球子给我们写的初始View](https://github.com/Code-Girls/2015Winter/blob/v0.1/app/views/posts/index.html.erb)
+我们首先来看看[球子给我们写的初始View(在app/views/posts/index.html.erb)](https://github.com/Code-Girls/2015Winter/blob/v0.1/app/views/posts/index.html.erb)。这个是posts controller对应的view，当我们进入到这个rails网站的时候，rails就会运行posts controller，并且把这个view呈现给用户。这个view是以HTML为基础并且加上部分Ruby on Rails的注释来组成的模板文件。我们下面来看看哪些部分是HTML哪些部分是Rails。
+
+首先看文件的头几行：
+
+```html
+<div class="header">
+  <div class="container">
+    <h1>Film Blog</h1>
+  </div>
+</div>
+```
+
+这一个部分是纯粹的HTML。我们再来详细看下这里几行到底是什么意思。
+
+### HTML基础
+
+
 
 ## 加上Bootstrap
 
