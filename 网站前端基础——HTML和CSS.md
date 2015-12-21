@@ -31,7 +31,7 @@ Anyway, 让我们开始网站前端的基础吧！
 
   <%= form_for(@new_post) do |f| %>
     <div class="field">
-      <%= f.label :movie_id %><br> 
+      <%= f.label :movie_id %><br>
       <%= f.text_area :filmid %>
     </div>
     <div class="field">
@@ -99,8 +99,28 @@ Anyway, 让我们开始网站前端的基础吧！
 
 这两行代码是从外部CDN网站载入Bootstraps的文件。CDN全称Content Delivery Network，是一种为其他网站（可以是同一个机构，或者是不同机构）递送图片或者网页脚本的服务器网络。这里我们用了国内的一个递送各种前端开源代码的CDN来载入Bootstrap。用CDN的好处是设置简单而且减轻自己网站服务器的负担。坏处就是当CDN由于某种原因无法连接的时候，你的网站会受到影响。
 
-## 加上头尾，润色网站
+## 利用Bootstrap进行排版，润色网站
 
-## 利用Bootstrap进行排版
+加上了Bootstrap后，接下来我们会给当前的posts view进行更深一步的润色和美化。首先趁着我们还在application.html.erb的时候把网站显示的标题改一下。找到这一行：
+
+```html
+<title>Filmblog</title>
+```
+
+大家可以发挥想象力修改自己喜欢的网站标题~
+
+修改完之后，我们打开app/views/posts/index.html.erb，把文件从[这样](https://github.com/Code-Girls/2015Winter/blob/v0.1/app/views/posts/index.html.erb)修改成[这样](https://github.com/Code-Girls/2015Winter/blob/v0.2/app/views/posts/index.html.erb)。下面我来慢慢解释我们到底做了什么。
+
+首先我们看到原来网站是由两个大div组成的，然后现在都归到了一个大div里面去了。而且有部分的class名字被修改了。我们先看这第一个大div和他的class到底是什么东东。
+
+```html
+<div class="container-fluid">
+    <!-- 各种HTML... -->
+</div>
+```
+
+container-fluid是Bootstrap的[栅格系统(Grid System)](http://v3.bootcss.com/css/#grid)的起始容器(container)。在这个容器里面，我们需要对每一行`row`进行定义，也就是把每一行用`<div class="row"></div>`包着。在每行`row`里面我们一共有12列`col`可以分配，根据我们每行需要的列数，和每列的宽度，我们可以用不同的标签进行定义。在我们的例子里面，我把写影评的部分放到一列，把显示影评的部分放到了另外一列。因为我需要两列相等宽度的，所以两列我都用`<div class="col-md-6"></div>`来包裹。下面我给出一个图，大家可以看一下这个`col-md-x` class的用法和表示的宽度。（注：这12列的设计的确是很高明，因为12能够被1，2，3，4，6整除，根据选的数字，12列可以给你很多很多不一样的排版）
+
+![Bootstrap Grid System](http://bootstrapbay.com/blog/wp-content/uploads/2014/09/bootstrap-grid-system.jpg)
 
 ## 手动用CSS微调
