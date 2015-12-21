@@ -29,7 +29,7 @@ Anyway, 让我们开始网站前端的基础吧！
 
 首先我们来看呆在最里面的`<h1>`那行。我把那行单独抽出来，放到下面一个可以直接预览的窗口里，大家可以看下：
 
-<iframe width="100%" height="300" src="//jsfiddle.net/lhr0909/8uxrskz7/embedded/html,result" allowfullscreen="allowfullscreen" frameborder="0"></iframe>
+<iframe width="100%" height="300" src="//jsfiddle.net/lhr0909/8uxrskz7/embedded/html,result" frameborder="0"></iframe>
 
 ## 加上Bootstrap
 
