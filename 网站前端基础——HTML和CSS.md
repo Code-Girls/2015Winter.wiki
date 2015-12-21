@@ -4,10 +4,12 @@
 
 Anyway, 让我们开始网站前端的基础吧！
 
-（弱弱的分割线）
+（分割线）
 ***
 
 ## 先看下球子写的HTML Views
+
+我们首先来看看[球子给我们写的初始View](https://github.com/Code-Girls/2015Winter/blob/v0.1/app/views/posts/index.html.erb)
 
 ## 加上Bootstrap
 
