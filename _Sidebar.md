@@ -12,6 +12,7 @@
     * [深入直观版](http://www.divby0.io/development/2015/12/21/html-basics.html)
 
 * 网站前端进阶教程
+    * [调用外部API](https://github.com/Code-Girls/2015Winter/wiki/%E7%BD%91%E7%AB%99%E5%89%8D%E7%AB%AF%E8%BF%9B%E9%98%B6%E2%80%94%E2%80%94%E8%B0%83%E7%94%A8%E5%A4%96%E9%83%A8API)
 
 外部资源
 
