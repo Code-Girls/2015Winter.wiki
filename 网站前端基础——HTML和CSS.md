@@ -23,7 +23,7 @@ Anyway, 让我们开始网站前端的基础吧！
 </div>
 ```
 
-这一个部分是纯粹的HTML。我写了一篇[博客文章，用更直观的例子来介绍HTML](http://www.divby0.io/development/2015/12/21/html-basics.html)，大家可以先去读一读（本来想放在这的，谁知那些直观的预览插件在这个wiki里面显示不了），然后再回来继续我们下面的内容。
+这一个部分是纯粹的HTML。我写了一篇[博客文章，用更直观的例子来介绍HTML](http://www.divby0.io/development/2015/12/21/frontend-basics.html)，大家可以先去读一读（本来想放在这的，谁知那些直观的预览插件在这个wiki里面显示不了），然后再回来继续我们下面的内容。
 
 至于剩下的部分，则是夹杂了Rails的标记和HTML标记：
 
