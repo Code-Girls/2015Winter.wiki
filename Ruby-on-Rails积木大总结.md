@@ -154,3 +154,101 @@ part.rb
 
 ###**注意这里的名词都是单数，单数，单数，单数，单数！**
 
+到这里为止我们做的都是关于**Model**的部分，接下来是**Controller**
+
+在Terminal输入
+
+    rails generate controller authors
+    rails generate controller papers
+
+在app/controllers/authors_controller.rb文件里面：
+
+    class AuthorsController < ApplicationController
+      def index
+        @new_author = Author.new
+        @all_authors = Author.order(created_at: :desc).all
+      end
+
+      def create
+        @new_author = Author.new(author_params)
+        if @new_author.save
+          redirect_to(authors_path)
+        else
+          render(authors_path)
+        end
+      end
+
+      private
+      def author_params
+        params.require(:author).permit(:name)
+      end
+    end
+
+**这其实和原本的没有什么不同**
+
+###不同的地方体现在新建一篇paper的时候，因为需要记录这一篇paper都有哪些作者
+
+在app/controllers/papers_controller.rb
+
+    class PapersController < ApplicationController
+      def index
+        @new_paper = Paper.new
+        @all_papers = Paper.order(created_at: :desc).all
+      end
+
+      def create
+        @new_paper = Paper.new(paper_params)
+        if @new_paper.save
+          redirect_to(root_path)
+        else
+          render(root_path)
+        end
+      end
+
+      def show
+        @paper = Paper.find(params[:id])
+        @parts = @paper.authors
+      end
+
+      private
+        def paper_params
+        params.require(:paper).permit(:title, :article, { :author_ids => [] })
+      end
+    end
+
+**注意private 那一段里面的变化，我们加入了{ :author_ids => [] }，这样我们就可以收集author的id**
+
+这里做完了controller部分，注意我们不需要为parts做controller，**因为parts是中间model，只是作为桥梁作用**
+
+接下来是views
+
+在app/views/papers.html.erb文件里面：
+
+      <%= form_for(@new_paper, :html => {:class => 'write-form'}) do |f| %>
+        <br />
+        <div class="input-group">
+          <span class="input-group-addon">文章标题</span>
+          <%= f.text_field :title, class: "form-control" %>
+        </div>
+        <br />
+
+        <%= f.collection_check_boxes :author_ids, Author.all, :id, :name %>
+
+        <br />
+        <br />
+        <div class="input-group">
+          <span class="input-group-addon">文章正文</span>
+          <%= f.text_area :article, class: "form-control" %>
+        </div>
+        <br />
+
+        <div class="input-group ">
+      	  <%= f.submit "提交文章", class: "form-control" %>
+        </div>
+      <%end%>
+
+**<%= f.collection_check_boxes :author_ids, Author.all, :id, :name %> 这句话的意思是取Author里面的all数据的:id和:name，为每一个name建立一个checkbox，可以多选，在用户选择之后，被选择的authors的id会被记录在author_ids。聪明的rails知道我们希望新建一篇paper，并且新建一个parts连接这篇paper和相关的authors**
+
+-------------------------------------
+
+六.
