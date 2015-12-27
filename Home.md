@@ -26,10 +26,9 @@
 
 #### 我听不少人说Java编程语言，Java和JavaScript一样吗？
 
-No.
+No. 
 
 ### HTML
 
 ### CSS
 
-## 我没学过编程，难学吗？会不会跟不上？
