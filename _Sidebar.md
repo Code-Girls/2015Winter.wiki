@@ -4,7 +4,7 @@
 
 * [下载起动网站并运行](https://github.com/Code-Girls/2015Winter/wiki/%E4%B8%8B%E8%BD%BD%E8%B5%B7%E5%8A%A8%E7%BD%91%E7%AB%99%E5%B9%B6%E8%BF%90%E8%A1%8C)
 
-* [建站步骤清单](https://github.com/Code-Girls/2015Winter/wiki/rails-checklist)
+* [建站步骤清单](https://github.com/Code-Girls/2015Winter/wiki/%E5%BB%BA%E7%AB%99%E6%AD%A5%E9%AA%A4%E6%B8%85%E5%8D%95)
 
 * [网站后端极速教程](https://github.com/Code-Girls/2015Winter/wiki/%E7%BD%91%E7%AB%99%E5%90%8E%E7%AB%AF%E6%9E%81%E9%80%9F%E6%95%99%E7%A8%8B)
 
