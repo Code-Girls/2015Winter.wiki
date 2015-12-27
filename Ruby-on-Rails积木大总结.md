@@ -251,4 +251,55 @@ part.rb
 
 -------------------------------------
 
-六.
+六. 如何在db/seeds.rb里面预先输入数据
+
+打开db/seeds.rb文件，有三种办法可以新建一个数据
+
+1）
+
+    a1 = Author.create(name: '球子')
+
+    a2 = Author.create(name: '球球子')
+
+    a3 = Author.create(name: '球球球子')
+
+    p4 = Paper.create(title: 'Hello', 'article: 'World!')
+
+
+**注意：Author是大写首字母，单数，用的是（），name是migrate里面写的一个项，后面跟一个冒号，然后用单引号把具体的值括起来**
+
+###注意是圆括号（）
+
+2）
+    papers =
+      [
+        {id:1, title: 'abc', article: 'Hello World!', webpage: 'http://www.baidu.com'},
+        {id:2, title: 'abc2', article: 'Hello World, again!', webpage: 'http://www.abc2.com'}
+      ]
+
+**这样可以一次性生成很多数据**
+
+###容易错的地方：
+
+###最外面是一层[]
+
+###每一条数据由一对{}包围
+
+###除了最后一条数据之外，所有的数据都要加一个逗号在}之后
+
+###每一条数据里面的每一项之间需要用逗号分隔
+
+
+3）这种方法只适用于parts这种桥梁model
+
+    p1.authors << [a1, a2, a3]
+
+**这句话的意思就是p1这篇文章有三位作者，分别是名字为球子，球球子，球球球子的三位authors**
+
+
+###更新migrate文件或者seed文件之后执行
+
+    rake db:drop db:migrate db:seed
+
+意思就是先抹掉所有已有数据，然后把数据库按照我们的设计进行设定，然后把我们写的数据导入数据库
+
