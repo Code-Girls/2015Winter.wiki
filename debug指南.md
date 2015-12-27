@@ -28,9 +28,19 @@
 
 ---------------------------------------
 
-二。如果错误提示有**nil**或者**empty**，十有八九是名字写错了，或者是尝试用一些migrate文件里面没有定义的内容
+二。如果错误提示有**First argument in form cannot contain nil or be empty**，并且下面高亮出一行代码，如图：
 
-比如posts里面没有rating，但是在views里面写了:rating，那么就会报错
+![](https://github.com/sophieball/myfilmblog/blob/master/error1.png)
+
+十有八九是名字写错了，或者是尝试用一些migrate文件里面没有定义的内容。去到Showing那行写的文件，比如这张图里就是
+
+    /Users/ballballball/CodeGirl/2015Winter/code/projectmuse/app/views/papers/index.html.erb
+
+line #4
+
+我这里的错误是@new_post写成了@new_posts
+
+还有别的可能犯的错误，比如posts里面没有rating，但是在views里面写了:rating，那么就会报错
 
 比如controller写的是@new_post，但是views里面写了@new_post**s**
 
@@ -55,3 +65,12 @@
 
 -----------------------------------------
 
+五。如果你看到
+
+###Migrations are pending. To resolve this issue, run: bin/rake db:migrate RAILS_ENV=development
+
+去terminal运行
+
+    rake db:migrate
+
+------------------------------------------
