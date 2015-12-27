@@ -54,9 +54,9 @@
 		params.require(:post).permit(:filmid, :title, :comment, :rating)
 	end
 
-**注意：这里posts_path是回到app/views/posts/index.html.erb写的页面
+**注意：这里posts_path是回到app/views/posts/index.html.erb写的页面**
 
-end和def需要纵向对齐，if、else和end需要纵向对齐 (这种错误一般会导致 expected keyword end之类的错误字样）**
+**end和def需要纵向对齐，if、else和end需要纵向对齐 (这种错误一般会导致 expected keyword end之类的错误字样）**
 
 在app/views/posts/index.html.erb
 
@@ -85,4 +85,72 @@ end和def需要纵向对齐，if、else和end需要纵向对齐 (这种错误一
 
 -----------------------------------
 
-四. 
+四. 显示具体某一个数据，首先在app/controllers/posts_controller.rb文件里面：
+
+  def show
+    @post = Post.find(params[:id])
+  end
+
+**这里@paper是单数，通过:id在Paper里面寻找具体的一个paper，第二行的@post.users是复数**
+
+app/views/posts/index.html.erb文件里面：
+
+     <ul class="comments">
+        <% @all_posts.each do |p| %>
+          <li class="comment">
+            <h2><%= p.title %></h2>
+            <p><%= p.comment %></p>
+            <p><%= p.rating %></p>
+            <p class="link"><%= link_to "详情", post_path(p) %></p> <!-- 注意看这里！！！！！！！！ -->
+          </li>
+        <% end %>
+      </ul>
+
+**新加入的一行会链接去一个新的页面用于显示某一个具体的post，一开始的<p class="link">和最后的</p>都是HTML语言的标签，中间<%= %>包围的是ruby on rails，post_path(p)的p是上面几行p.comment, p.title的那个p，用来指代某一个具体的post**
+
+在app/views/posts文件夹里面新建一个文件，叫show.html.erb，用来显示某一个具体的post
+
+    <ul class="posts-show">
+      <h2><%= @post.title %></h2>
+      <p><%= @post.comment %></p>
+    </ul>
+
+-------------------------------------------------
+
+五. Many-to-many的Models
+
+    rails generate model papers
+
+    rails generate model authors
+
+    rails generate model parts
+
+这里parts是用来连接papers和authors的一个中间model
+
+然后去app/models文件夹，paper.rb
+
+    class Paper < ActiveRecord::Base
+        has_many :parts
+        has_many :authors, through: :parts
+    end
+
+**注意这里的名词都是复数，第二行是说一个paper会有很多parts，第三行是说一个paper通过有很多parts来拥有很多users**
+
+author.rb
+
+    class Author < ActiveRecord::Base
+        has_many :parts
+        has_many :papers, through: :parts
+    end
+
+**注意这里的名词都是复数，第二行是说一个author会有很多parts，第三行是说一个author通过有很多parts来拥有很多papers**
+
+part.rb
+
+    class Part < ActiveRecord::Base
+        belongs_to :paper
+        belongs_to :author
+    end
+
+###**注意这里的名词都是单数，单数，单数，单数，单数！**
+
