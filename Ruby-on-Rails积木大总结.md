@@ -55,7 +55,8 @@
 	end
 
 **注意：这里posts_path是回到app/views/posts/index.html.erb写的页面
-       注意end和def需要纵向对齐，if、else和end需要纵向对齐 (这种错误一般会导致 expected keyword end之类的错误字样）**
+
+       end和def需要纵向对齐，if、else和end需要纵向对齐 (这种错误一般会导致 expected keyword end之类的错误字样）**
 
 在app/views/posts/index.html.erb
 
