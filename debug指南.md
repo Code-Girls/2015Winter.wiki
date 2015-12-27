@@ -40,10 +40,6 @@ line #4
 
 我这里的错误是@new_post写成了@new_posts
 
-还有别的可能犯的错误，比如posts里面没有rating，但是在views里面写了:rating，那么就会报错
-
-比如controller写的是@new_post，但是views里面写了@new_post**s**
-
 ---------------------------------------
 三。如果修改了代码但是页面还是长得一样，看看是不是文件没有保存。特征就是文件的tab那里不会有小蓝点
 
@@ -65,7 +61,7 @@ line #4
 
 -----------------------------------------
 
-五。如果你看到
+五。如果看到
 
 ###Migrations are pending. To resolve this issue, run: bin/rake db:migrate RAILS_ENV=development
 
@@ -74,3 +70,31 @@ line #4
     rake db:migrate
 
 ------------------------------------------
+
+六。如果看到
+
+###undefined method `articles' for #<Paper:0x007fe72f360920>
+
+说明migrate里面没有articles这一项
+
+------------------------------------------
+
+七。如果看到
+
+###projectmuse/app/controllers/papers_controller.rb:31: syntax error, unexpected end-of-input, expecting keyword_end
+
+说明少了一个end。修复代码的缩进之后，看看是不是哪个**Class**没有end，哪个**def**没有end，哪个**if**没有end
+
+--------------------------------------------
+
+八。如果看到
+
+###projectmuse/app/views/papers/index.html.erb:54: syntax error, unexpected keyword_ensure, expecting keyword_end 
+
+###projectmuse/app/views/papers/index.html.erb:56: syntax error, unexpected end-of-input, expecting keyword_end
+
+说明在index.html.erb文件里面漏了一个**<% end %>**
+
+---------------------------------------------
+
+九。如果网页没有按照你想要的样子改变，有一个可能是<div>和</div>没有对上。这种错误不会报错，但是显示的东西会不对。
