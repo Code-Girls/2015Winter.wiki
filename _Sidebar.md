@@ -6,6 +6,8 @@
 
 * [建站步骤清单](https://github.com/Code-Girls/2015Winter/wiki/%E5%BB%BA%E7%AB%99%E6%AD%A5%E9%AA%A4%E6%B8%85%E5%8D%95)
 
+* [某个功能怎么实现呀？](https://github.com/Code-Girls/2015Winter/wiki/Ruby-on-Rails%E7%A7%AF%E6%9C%A8%E5%A4%A7%E6%80%BB%E7%BB%93)
+
 * [网站后端极速教程](https://github.com/Code-Girls/2015Winter/wiki/%E7%BD%91%E7%AB%99%E5%90%8E%E7%AB%AF%E6%9E%81%E9%80%9F%E6%95%99%E7%A8%8B)
 
 * 网站前端极速教程
