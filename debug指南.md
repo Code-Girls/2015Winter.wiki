@@ -63,7 +63,7 @@ line #4
 
 五。如果看到
 
-###Migrations are pending. To resolve this issue, run: bin/rake db:migrate RAILS_ENV=development
+**Migrations are pending**. To resolve this issue, run: bin/rake db:migrate RAILS_ENV=development
 
 去terminal运行
 
@@ -73,7 +73,7 @@ line #4
 
 六。如果看到
 
-###undefined method `articles' for #<Paper:0x007fe72f360920>
+**undefined method** `articles' for #<Paper:0x007fe72f360920>
 
 说明migrate里面没有articles这一项
 
@@ -81,7 +81,7 @@ line #4
 
 七。如果看到
 
-###projectmuse/app/controllers/papers_controller.rb:31: syntax error, unexpected end-of-input, expecting keyword_end
+projectmuse/app/controllers/**papers_controller.rb**:31: syntax error, unexpected end-of-input, **expecting keyword_end**
 
 说明少了一个end。修复代码的缩进之后，看看是不是哪个**Class**没有end，哪个**def**没有end，哪个**if**没有end
 
@@ -89,9 +89,9 @@ line #4
 
 八。如果看到
 
-###projectmuse/app/views/papers/index.html.erb:54: syntax error, unexpected keyword_ensure, expecting keyword_end 
+projectmuse/app/views/papers/**index.html.erb**:54: syntax error, unexpected keyword_ensure, **expecting keyword_end **
 
-###projectmuse/app/views/papers/index.html.erb:56: syntax error, unexpected end-of-input, expecting keyword_end
+projectmuse/app/views/papers/**index.html.erb**:56: syntax error, unexpected end-of-input,** expecting keyword_end**
 
 说明在index.html.erb文件里面漏了一个**<% end %>**
 
