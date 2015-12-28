@@ -366,15 +366,15 @@ part.rb
     def delete
       @paper = Paper.find(params[:id]).destroy
       redirect_to(papers_path)
-   end
+    end
 
 在config/routes.rb文件里面
 
-   get 'papers/delete/:id' => 'papers#delete'
-
+    get 'papers/delete/:id' => 'papers#delete'
+ 
 在app/views/index.html.erb文件里面
 
-   <p class="link"><%= link_to "delete", {:action => 'delete', :id => p.id}%></p>
+    <p class="link"><%= link_to "delete", {:action => 'delete', :id => p.id}%></p>
 
 ---------------------------------------------
 
