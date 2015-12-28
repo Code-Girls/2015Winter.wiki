@@ -321,6 +321,44 @@ part.rb
 
      rake db:drop db:migrate db:redo
 
+
+----------------------------------------------
+
+九。如何更新数据
+
+假设我们更新paper的title，在papers_controller.rb文件里面：
+
+    def edit
+      @paper = Paper.find(params[:id])
+    end
+  
+    def update
+      @paper = Paper.find(params[:id])
+      @paper.update_attributes(paper_params)
+      redirect_to(papers_path)
+    end
+
+在views/papers/index.html.erb文件里面
+
+        <% @all_papers.each do |p| %>
+          <li class="paper">
+            <h2><%= p.title %></h2>
+            <% p.authors.each do |p| %>
+              <p><%= p.name %></p>
+            <% end %>
+            <p><%= p.article %></p>
+            <p class="link"><%= link_to "详情", paper_path(p) %></p>
+            <p class="link"><%= link_to "update", edit_paper_path(p) %></p> <!--注意这一句~~~~！！ -->
+          </li>
+        <% end %>
+
+在app/views/papers文件夹里面新建一个文件名字叫edit.html.erb
+
+    <%= form_for @paper, :url => {:action => 'update'} do |p| %>
+     <%= p.text_field :title %>
+     <%= p.submit 'Update' %>
+    <% end %>
+
 ---------------------------------------------
 
 一百。如果最后有时间，可以加导航栏
