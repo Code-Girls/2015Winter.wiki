@@ -303,3 +303,88 @@ part.rb
 
 意思就是先抹掉所有已有数据，然后把数据库按照我们的设计进行设定，然后把我们写的数据导入数据库
 
+---------------------------------------------
+
+七。如何搜索某一条具有特定值的数据
+
+在posts_controller.rb文件里面
+
+    Post.where(checked: true)
+
+
+八。如果更新了**db/migrate文件夹**下面的文件，需要运行
+
+    rake db:migrate:redo
+
+如果更新了**seed**文件，需要运行
+
+     rake db:drop db:migrate db:redo
+
+---------------------------------------------
+
+一百。如果最后有时间，可以加导航栏
+
+在app/views/layouts/application.html.erb文件里面：
+
+首先找到`<body>`这行字，然后在这行字的下一面一行插入如下代码
+
+    <nav class="navbar navbar-default">
+    <div class="container-fluid">
+      <!-- Brand and toggle get grouped for better mobile display -->
+      <div class="navbar-header">
+        <!-- hamburger menu button -->
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <!-- END hamburger menu button -->
+        <span class="navbar-brand">我的影评</span>
+      </div>
+
+      <!-- Collect the nav links, forms, and other content for toggling -->
+      <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+        <ul class="nav navbar-nav">
+          <li class="active comments-nav-button"><a>看影评</a></li>
+          <li class="write-nav-button"><a>写影评</a></li>
+          <li class="search-nav-button"><a>搜电影</a></li>
+        </ul>
+      </div><!-- /.navbar-collapse -->
+    </div><!-- /.container-fluid -->
+  </nav>
+
+然后在app/assets/javascripts/posts.js（这里posts的文件名是controller的名字）文件里面写：
+
+    $(".write-nav-button").click(function(event) {
+      $(".write-container").show();
+      $(".comments-container").hide();
+      $(".search-container").hide();
+      $(".write-nav-button").addClass("active");
+      $(".comments-nav-button").removeClass("active");
+      $(".search-nav-button").removeClass("active");
+    });
+
+    $(".comments-nav-button").click(function(event) {
+      $(".write-container").hide();
+      $(".comments-container").show();
+      $(".search-container").hide();
+      $(".write-nav-button").removeClass("active");
+      $(".comments-nav-button").addClass("active");
+      $(".search-nav-button").removeClass("active");
+    });
+
+    $(".search-nav-button").click(function(event) {
+      $(".write-container").hide();
+      $(".comments-container").hide();
+      $(".search-container").show();
+      $(".write-nav-button").removeClass("active");
+      $(".comments-nav-button").removeClass("active");
+      $(".search-nav-button").addClass("active");
+    });
+
+    // 里面的函数会在页面载入结束之后运行，这样包着的话就不用考虑顺序
+    $(document).ready(function() {
+      // 打开页面之后直接点一下这个按钮，把初始状态补上
+      $(".comments-nav-button").click();
+    });
