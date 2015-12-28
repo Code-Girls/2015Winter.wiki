@@ -108,3 +108,21 @@ projectmuse/app/views/papers/**index.html.erb**:56: syntax error, unexpected end
 不成功，有可能是没有做
 
     rake db:migrate
+
+-----------------------------------------------
+
+十一。如果
+
+    rake db:migrate
+
+之后db/schema.rb没有任何改变
+
+    rake db:migrate:redo
+
+-----------------------------------------------
+
+十二。如果修改了db/seeds.rb，则需要运行
+
+    rake db:drop db:migrate db:seed
+
+-----------------------------------------------
