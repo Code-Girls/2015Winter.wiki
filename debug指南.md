@@ -98,3 +98,13 @@ projectmuse/app/views/papers/**index.html.erb**:56: syntax error, unexpected end
 ---------------------------------------------
 
 九。如果网页没有按照你想要的样子改变，有一个可能是`<div>`和`</div>`没有对上。这种错误不会报错，但是显示的东西会不对。
+
+---------------------------------------------
+
+十。如果
+
+    rake db:seed
+
+不成功，有可能是没有做
+
+    rake db:migrate
