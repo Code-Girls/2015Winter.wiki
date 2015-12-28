@@ -359,6 +359,23 @@ part.rb
      <%= p.submit 'Update' %>
     <% end %>
 
+十。如何删除一条数据
+
+在app/controllers/papers_controller.rb文件里面
+
+    def delete
+      @paper = Paper.find(params[:id]).destroy
+      redirect_to(papers_path)
+   end
+
+在config/routes.rb文件里面
+
+   get 'papers/delete/:id' => 'papers#delete'
+
+在app/views/index.html.erb文件里面
+
+   <p class="link"><%= link_to "delete", {:action => 'delete', :id => p.id}%></p>
+
 ---------------------------------------------
 
 一百。如果最后有时间，可以加导航栏
