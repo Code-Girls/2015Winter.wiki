@@ -408,7 +408,7 @@ part.rb
         </ul>
       </div><!-- /.navbar-collapse -->
     </div><!-- /.container-fluid -->
-  </nav>
+    </nav>
 
 然后在app/assets/javascripts/posts.js（这里posts的文件名是controller的名字）文件里面写：
 
