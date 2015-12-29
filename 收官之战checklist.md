@@ -2,7 +2,7 @@
 
 如何修改？
 
-在app/views/application.html.erb文件里面，找到<title>一些东西</title>这行，把“一些东西”修改成你想要的标题。
+在app/views/application.html.erb文件里面，找到`<title>一些东西</title>`这行，把“一些东西”修改成你想要的标题。
 
 二。增加bootstrap功能。
 
