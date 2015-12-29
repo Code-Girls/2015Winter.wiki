@@ -15,6 +15,7 @@
 * [建站步骤清单](https://github.com/Code-Girls/2015Winter/wiki/%E5%BB%BA%E7%AB%99%E6%AD%A5%E9%AA%A4%E6%B8%85%E5%8D%95)
 * [某个功能怎么实现呀？这里有一份清单](https://github.com/Code-Girls/2015Winter/wiki/Ruby-on-Rails%E7%A7%AF%E6%9C%A8%E5%A4%A7%E6%80%BB%E7%BB%93)
 * [啊！出错了！！！怎么办？这里有debug指南](https://github.com/Code-Girls/2015Winter/wiki/debug%E6%8C%87%E5%8D%97)
+* [临门一脚！把网页变漂漂](https://github.com/Code-Girls/2015Winter/wiki/%E6%94%B6%E5%AE%98%E4%B9%8B%E6%88%98checklist)
 
 ## 我们准备学习什么酷炫编程语言？
 (**Ruby** + Rails) + (**JavaScript** + HTML + CSS) = 网站 (粗体的是重点)
