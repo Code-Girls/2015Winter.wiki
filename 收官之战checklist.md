@@ -74,7 +74,7 @@
 
       <%= form_for(@new_paper, :html => {:class => 'write-form'}) do |f| %>
 
-的`:class => 'write-form'`变成`:class => 'write-form form-line'`
+的`:class => 'write-form'`变成`:class => 'write-form form-inline'`
 
 如果我想在下拉菜单或者输入框里面放一些默认显示的文字，找到这一段
 
