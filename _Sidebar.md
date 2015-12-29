@@ -10,6 +10,8 @@
 
 * [啊！出错了！！！怎么办？](https://github.com/Code-Girls/2015Winter/wiki/debug%E6%8C%87%E5%8D%97)
 
+* [最后时刻！！！](https://github.com/Code-Girls/2015Winter/wiki/%E6%94%B6%E5%AE%98%E4%B9%8B%E6%88%98checklist)
+
 * [网站后端极速教程](https://github.com/Code-Girls/2015Winter/wiki/%E7%BD%91%E7%AB%99%E5%90%8E%E7%AB%AF%E6%9E%81%E9%80%9F%E6%95%99%E7%A8%8B)
 
 * 网站前端极速教程
